@@ -1488,6 +1488,7 @@ export enum ScraperProviders {
   FIRECRAWL = 'firecrawl',
   SERPER = 'serper',
   TAVILY = 'tavily',
+  CRAWL4AI = 'crawl4ai',
 }
 
 export enum RerankerTypes {
@@ -1512,6 +1513,8 @@ export const webSearchSchema = z.object({
   tavilyApiKey: z.string().optional().default('${TAVILY_API_KEY}'),
   tavilySearchUrl: z.string().optional().default('${TAVILY_SEARCH_URL}'),
   tavilyExtractUrl: z.string().optional().default('${TAVILY_EXTRACT_URL}'),
+  crawl4aiApiKey: z.string().optional().default('${CRAWL4AI_API_KEY}'),
+  crawl4aiApiUrl: z.string().optional().default('${CRAWL4AI_API_URL}'),
   jinaApiKey: z.string().optional().default('${JINA_API_KEY}'),
   jinaApiUrl: z.string().optional().default('${JINA_API_URL}'),
   cohereApiKey: z.string().optional().default('${COHERE_API_KEY}'),
@@ -1578,6 +1581,13 @@ export const webSearchSchema = z.object({
       includeFavicon: z.boolean().optional(),
       format: z.enum(['markdown', 'text']).optional(),
       timeout: z.number().int().nonnegative().max(120000).optional(),
+    })
+    .optional(),
+  crawl4aiOptions: z
+    .object({
+      extractionStrategy: z.string().optional(),
+      chunkingStrategy: z.string().optional(),
+      timeout: z.number().optional(),
     })
     .optional(),
 });

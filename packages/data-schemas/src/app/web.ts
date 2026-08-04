@@ -31,6 +31,12 @@ export const webSearchAuth = {
       tavilyApiKey: 1 as const,
       tavilyExtractUrl: 0 as const,
     },
+    crawl4ai: {
+      /** Optional (0) - works without API key for public deployments */
+      crawl4aiApiKey: 0 as const,
+      /** Optional (0) */
+      crawl4aiApiUrl: 0 as const,
+    },
   },
   rerankers: {
     jina: {
@@ -80,6 +86,8 @@ export function loadWebSearchConfig(
   const tavilyApiKey = config?.tavilyApiKey ?? '${TAVILY_API_KEY}';
   const tavilySearchUrl = config?.tavilySearchUrl ?? '${TAVILY_SEARCH_URL}';
   const tavilyExtractUrl = config?.tavilyExtractUrl ?? '${TAVILY_EXTRACT_URL}';
+  const crawl4aiApiKey = config?.crawl4aiApiKey ?? '${CRAWL4AI_API_KEY}';
+  const crawl4aiApiUrl = config?.crawl4aiApiUrl ?? '${CRAWL4AI_API_URL}';
   const jinaApiKey = config?.jinaApiKey ?? '${JINA_API_KEY}';
   const jinaApiUrl = config?.jinaApiUrl ?? '${JINA_API_URL}';
   const cohereApiKey = config?.cohereApiKey ?? '${COHERE_API_KEY}';
@@ -100,6 +108,10 @@ export function loadWebSearchConfig(
     firecrawlApiKey,
     firecrawlApiUrl,
     firecrawlVersion,
+    crawl4aiApiKey,
+    crawl4aiApiUrl,
+    crawl4aiApiKey,
+    crawl4aiApiUrl,
     searxngInstanceUrl,
     rerankerType,
   };

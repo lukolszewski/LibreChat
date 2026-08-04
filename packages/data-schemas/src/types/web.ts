@@ -10,6 +10,8 @@ export type TWebSearchKeys =
   | 'tavilyApiKey'
   | 'tavilySearchUrl'
   | 'tavilyExtractUrl'
+  | 'crawl4aiApiKey'
+  | 'crawl4aiApiUrl'
   | 'jinaApiKey'
   | 'jinaApiUrl'
   | 'cohereApiKey';
