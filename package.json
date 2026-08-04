@@ -197,5 +197,8 @@
       "admin/",
       "packages/"
     ]
+  },
+  "dependencies": {
+    "@librechat/agents": "file:librechat-agents-3.2.46.tgz"
   }
 }

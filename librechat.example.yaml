@@ -807,6 +807,14 @@ endpoints:
 #   # Content scrapers
 #   firecrawlApiKey: '${FIRECRAWL_API_KEY}'
 #   firecrawlApiUrl: '${FIRECRAWL_API_URL}'
+#   # Crawl4AI (self-hosted scraper)
+#   scraperProvider: crawl4ai  # Options: 'firecrawl', 'serper', 'tavily', or 'crawl4ai'
+#   crawl4aiApiKey: '${CRAWL4AI_API_KEY}'  # Optional - works without API key for public deployments
+#   crawl4aiApiUrl: '${CRAWL4AI_API_URL}'  # Default: http://localhost:11235
+#   crawl4aiOptions:
+#     extractionStrategy: 'cosine'  # Optional: e.g. 'cosine', 'llm'
+#     chunkingStrategy: 'sliding_window'  # Optional
+#     timeout: 10000  # Optional: milliseconds
 #
 # Tavily as both search and scraper provider example:
 # webSearch:
